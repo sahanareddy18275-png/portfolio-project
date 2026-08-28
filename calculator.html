@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Simple Calculator</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef2ff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calculator {
+            background: white;
+            padding: 30px;
+            width: 300px;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            text-align: center;
+        }
+
+        h1 {
+            color: #3730a3;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 8px;
+            border: 1px solid #c7d2fe;
+            border-radius: 7px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 7px;
+            background: #4f46e5;
+            color: white;
+            cursor: pointer;
+        }
+
+        #result {
+            margin: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 15px;
+            color: #3730a3;
+            text-decoration: none;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h1>🧮 Calculator</h1>
+
+        <input
+            type="number"
+            id="number1"
+            placeholder="First number"
+        >
+
+        <input
+            type="number"
+            id="number2"
+            placeholder="Second number"
+        >
+
+        <br>
+
+        <button onclick="calculate('+')">+</button>
+
+        <button onclick="calculate('-')">−</button>
+
+        <button onclick="calculate('*')">×</button>
+
+        <button onclick="calculate('/')">÷</button>
+
+        <div id="result">
+            Result: 0
+        </div>
+
+        <a href="index.html" class="back">
+            ← Back to Portfolio
+        </a>
+
+    </div>
+
+
+    <script>
+
+        function calculate(operator) {
+
+            const first =
+                Number(document.getElementById("number1").value);
+
+            const second =
+                Number(document.getElementById("number2").value);
+
+            let result;
+
+
+            if (operator === "+") {
+                result = first + second;
+            }
+
+            else if (operator === "-") {
+                result = first - second;
+            }
+
+            else if (operator === "*") {
+                result = first * second;
+            }
+
+            else if (operator === "/") {
+
+                if (second === 0) {
+                    result = "Cannot divide by zero";
+                }
+
+                else {
+                    result = first / second;
+                }
+
+            }
+
+
+            document.getElementById("result").textContent =
+                "Result: " + result;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
